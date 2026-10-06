@@ -1,4 +1,4 @@
-export const MAX_PROFILES = 7;
+export const MAX_PROFILES = 15;
 
 export const PROFILE_AVATAR_COLORS = [
   "#e50914",
@@ -8,6 +8,14 @@ export const PROFILE_AVATAR_COLORS = [
   "#b469ff",
   "#00bcd4",
   "#ff6b6b",
+  "#f5c518",
+  "#e91e63",
+  "#8bc34a",
+  "#ff5722",
+  "#03a9f4",
+  "#9c27b0",
+  "#cddc39",
+  "#795548",
 ] as const;
 
 /** Dedupe window for watch events (React Strict Mode double-mount). */

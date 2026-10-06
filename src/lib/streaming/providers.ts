@@ -1,4 +1,5 @@
 export type StreamProviderId =
+  | "vidup"
   | "videasy"
   | "vidlink"
   | "vidsrc"
@@ -19,6 +20,14 @@ export interface StreamProvider {
 }
 
 export const STREAM_PROVIDERS: StreamProvider[] = [
+  {
+    id: "vidup",
+    label: "Vidup",
+    buildUrl: ({ tmdbId, mediaType, season = 1, episode = 1 }) =>
+      mediaType === "movie"
+        ? `https://vidup.to/movie/${tmdbId}?autoPlay=true`
+        : `https://vidup.to/tv/${tmdbId}/${season}/${episode}?autoPlay=true`,
+  },
   {
     id: "videasy",
     label: "Videasy",
@@ -61,7 +70,7 @@ export const STREAM_PROVIDERS: StreamProvider[] = [
   },
 ];
 
-export const DEFAULT_STREAM_PROVIDER: StreamProviderId = "videasy";
+export const DEFAULT_STREAM_PROVIDER: StreamProviderId = "vidup";
 
 export const STREAM_PROVIDER_STORAGE_KEY = "tbt_stream_provider";
 
