@@ -35,6 +35,8 @@ export function SearchBar() {
   const showDropdown = open && debouncedQuery.length >= 2;
 
   useEffect(() => {
+    // Intentional: reset the highlighted result whenever the results change.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setActiveIndex(0);
   }, [debouncedQuery, category, results.length]);
 

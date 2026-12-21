@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "seed": "tsx --env-file=.env.local scripts/seed.ts",
-    "hash-gate-code": "tsx scripts/hash-gate-code.ts"
+    "hash-gate-code": "tsx scripts/hash-gate-code.ts",
+    "create-admin": "tsx --env-file=.env.local scripts/create-admin.ts",
+    "hash-admin-password": "tsx scripts/hash-admin-password.ts"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.101.4",
