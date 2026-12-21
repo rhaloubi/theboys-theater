@@ -27,6 +27,8 @@ export function useStreamProvider() {
     const fromStorage =
       stored && isStreamProviderId(stored) ? stored : DEFAULT_STREAM_PROVIDER;
 
+    // Intentional: localStorage is only readable after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setProviderIdState(fromUrl ?? fromStorage);
     if (fromUrl) {
       localStorage.setItem(STREAM_PROVIDER_STORAGE_KEY, fromUrl);
